@@ -1,20 +1,20 @@
 # Uso de IA y revisión
 
-## Herramientas
+## Herramientas y tareas
 
-- **OpenCode 1.19.5:** se intentó consultar los modelos y luego encargar la implementación. El comando no recibió respuesta del servicio configurado durante más de un minuto y no produjo archivos; se detuvo para continuar el trabajo. No se atribuye código a OpenCode.
-- **Codex:** se utilizó para resumir requisitos, proponer decisiones, escribir la implementación y preparar pruebas y documentación.
+- **OpenCode 1.19.5:** intenté consultar los modelos y encargarle la implementación. El proveedor no respondió durante más de un minuto y OpenCode no produjo archivos. No se atribuye código a esa herramienta.
+- **Codex:** lo usé para analizar la prueba, convertir sus requisitos en decisiones, implementar la API y su documentación, crear pruebas automatizadas y añadir Swagger UI local.
 
-## Trabajo apoyado y revisión
+## Revisión del resultado
 
-Codex ayudó a estructurar la API HTTP, la persistencia SQLite, validaciones, autorización por identidad/rol/empresa, historial, especificación OpenAPI y pruebas. El resultado se revisó contra el documento de la prueba y se ejecutó con `npm test`.
+El código se contrastó con los requisitos y se ejecutó `npm test`: 13 pruebas pasaron. También se comprobó el flujo HTTP de creación, aprobación e historial con los tokens de demostración. La persona candidata verificó manualmente que una identidad no puede autorizar solicitudes de la otra empresa.
 
-Tras la primera prueba manual, se añadió una interfaz Swagger UI local en `/docs` que carga el contrato OpenAPI existente y permite autorizar las peticiones con las identidades ficticias. Las rutas siguen validando el token; la documentación solo evita tener que armar cada llamada a mano.
+## Ejemplo concreto de una sugerencia de IA
 
-## Ejemplo concreto de una decisión revisada
+Codex recomendó que la empresa de cada operación se derive de la identidad validada en el servidor, en vez de confiar en `X-Company-Id`, que el cliente puede cambiar. Acepté esa recomendación: si llega el encabezado, el servidor solo comprueba que coincida con la empresa de la identidad.
 
-Se rechazó la sugerencia de aceptar `X-Company-Id` como autoridad para seleccionar una empresa. La API obtiene la compañía de la identidad local validada y, si se envía el encabezado, rechaza discrepancias. Se verificó con una petición de Alba que envía `X-Company-Id: BRISA` (debe responder `403`) y con intentos de Brisa de leer y decidir una solicitud de Alba (deben responder `404`).
+La verificación automatizada comprueba que una identidad de Alba con `X-Company-Id: BRISA` recibe `403`, y que una identidad de Brisa no puede leer ni decidir una solicitud de Alba (`404`). La persona candidata confirmó además la prueba manual de aislamiento.
 
 ## Límites
 
-Las identidades y sus tokens son exclusivamente ficticios y locales. La revisión y las pruebas no sustituyen una revisión independiente antes de cualquier uso real. La llamada de OpenCode quedó sin respuesta y no fue utilizada para generar código.
+Las cuatro identidades y sus tokens son ficticios y sirven solo para la ejecución local. La llamada a OpenCode no generó código. Antes de cualquier uso real se necesitarían una revisión de seguridad independiente y una identidad de producción.

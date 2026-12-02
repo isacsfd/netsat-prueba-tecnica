@@ -50,5 +50,5 @@ La suite automatizada cubre crear y aprobar; rechazar con justificación e inspe
 - **Preguntas iniciales:** enviadas al equipo NetSat; respuestas pendientes según informó la persona candidata.
 - **Decisiones o supuestos modificados tras recibir respuestas:** pendiente.
 - **Validaciones ejecutadas y resultados:** 13 pruebas automatizadas aprobadas; flujo HTTP completo de creación/aprobación comprobado; prueba manual de aislamiento entre empresas reportada por la persona candidata.
-- **Tiempo efectivo invertido:** pendiente (objetivo 4 horas, máximo 5).
+- **Tiempo efectivo invertido:** no registrado. Referencia de la prueba: objetivo 4 horas, máximo 5 horas efectivas; completar con el tiempo real antes de entregar.
 - **Pendientes al entregar:** completar demostración manual de rechazo, filtros/paginación y persistencia tras reinicio; registrar tiempo real; incorporar respuestas de NetSat si llegan.

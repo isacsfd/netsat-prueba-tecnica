@@ -148,7 +148,7 @@ Usa el ejecutor integrado `node:test` y bases SQLite temporales. Cubre creación
 - [`INFORME_AVANCE.md`](INFORME_AVANCE.md): actividades ejecutadas y resultados.
 - [`PREGUNTAS_SUSTENTACION.md`](PREGUNTAS_SUSTENTACION.md): preguntas probables, respuestas y flujo para la demostración oral.
 
-**Tiempo de implementación:** pendiente de registrar al completar la prueba; respetar máximo de 5 horas efectivas.  
+**Tiempo efectivo invertido:** no registrado. La prueba fija un objetivo de 4 horas y un máximo de 5 horas efectivas; reemplazar este texto por el tiempo real antes de entregar.  
 **Pendiente prioritario:** revisar el resultado con la persona candidata, confirmar respuestas de NetSat y practicar la sustentación.  
 **Fuera de alcance:** proveedor de identidad real, frontend, despliegue público, Kubernetes, microservicios, reportes y carga.
 
