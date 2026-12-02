@@ -1,0 +1,18 @@
+{
+  "name": "netsat-requests-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.mjs",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "dependencies": {
+    "swagger-ui-dist": "^5.36.0",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,223 @@
+openapi: 3.1.0
+info:
+  title: NetSat Requests API
+  version: 1.0.0
+  description: API local de demostración para solicitudes de compra de Alba y Brisa.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Servidor local de demostración
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Estado del proceso
+      responses:
+        '200':
+          description: Proceso disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, const: ok }
+  /requests:
+    post:
+      summary: Crear solicitud
+      description: Solo para solicitantes. Empresa, autor, estado, ID y fechas son establecidos por el servidor.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewRequest'
+      responses:
+        '201':
+          description: Solicitud creada como PENDIENTE
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestEnvelope'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    get:
+      summary: Listar solicitudes de la empresa autenticada
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [PENDIENTE, APROBADA, RECHAZADA] }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1, default: 1 }
+        - in: query
+          name: pageSize
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - in: header
+          name: X-Company-Id
+          required: false
+          description: Opcional; debe coincidir con la empresa vinculada al token.
+          schema: { type: string, enum: [ALBA, BRISA] }
+      responses:
+        '200':
+          description: Página de solicitudes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page, pageSize, total]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Request' } }
+                  page: { type: integer }
+                  pageSize: { type: integer }
+                  total: { type: integer }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /requests/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+      - in: header
+        name: X-Company-Id
+        required: false
+        description: Opcional; debe coincidir con la empresa vinculada al token.
+        schema: { type: string, enum: [ALBA, BRISA] }
+    get:
+      summary: Consultar solicitud e historial
+      responses:
+        '200':
+          description: Solicitud e historial de eventos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf:
+                      - $ref: '#/components/schemas/Request'
+                      - type: object
+                        properties:
+                          history: { type: array, items: { $ref: '#/components/schemas/HistoryEvent' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /requests/{id}/decision:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+      - in: header
+        name: X-Company-Id
+        required: false
+        description: Opcional; debe coincidir con la empresa vinculada al token.
+        schema: { type: string, enum: [ALBA, BRISA] }
+    post:
+      summary: Aprobar o rechazar una solicitud pendiente
+      description: Solo aprobadores. Rechazar requiere justificación. Una decisión final no se puede reemplazar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      responses:
+        '200':
+          description: Solicitud decidida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestEnvelope'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: La solicitud ya fue decidida
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: DemoToken
+  schemas:
+    NewRequest:
+      type: object
+      additionalProperties: true
+      required: [title, description, amountCop]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: string, minLength: 1, maxLength: 2000 }
+        amountCop: { type: integer, minimum: 1, maximum: 9007199254740991, description: Monto entero positivo en pesos colombianos }
+    Request:
+      type: object
+      required: [id, companyId, creatorId, title, description, amountCop, status, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        companyId: { type: string, enum: [ALBA, BRISA] }
+        creatorId: { type: string }
+        title: { type: string }
+        description: { type: string }
+        amountCop: { type: integer }
+        status: { type: string, enum: [PENDIENTE, APROBADA, RECHAZADA] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        decidedBy: { type: [string, 'null'] }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        justification: { type: [string, 'null'], maxLength: 1000 }
+    RequestEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: '#/components/schemas/Request' }
+    Decision:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [APROBADA, RECHAZADA] }
+        justification: { type: string, minLength: 1, maxLength: 1000, description: Obligatoria cuando decision es RECHAZADA }
+    HistoryEvent:
+      type: object
+      properties:
+        actorId: { type: string }
+        action: { type: string, enum: [CREADA, APROBADA, RECHAZADA] }
+        fromStatus: { type: [string, 'null'], enum: [PENDIENTE, APROBADA, RECHAZADA, null] }
+        toStatus: { type: string, enum: [PENDIENTE, APROBADA, RECHAZADA] }
+        justification: { type: [string, 'null'], maxLength: 1000 }
+        createdAt: { type: string, format: date-time }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    BadRequest:
+      description: Entrada inválida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthorized:
+      description: Identidad ausente o inválida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: Rol insuficiente o encabezado de empresa contradictorio
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Ruta o solicitud no visible
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
