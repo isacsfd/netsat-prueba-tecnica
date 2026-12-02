@@ -3,6 +3,8 @@
 **Fecha:** 2 de diciembre de 2026  
 **Estado:** API local implementada con documentación interactiva; 13 pruebas automatizadas pasan.
 
+**Tiempo efectivo aproximado:** 4 horas, estimadas a partir del trabajo y las pruebas de esta conversación; no se cronometró. La prueba establece un máximo de 5 horas efectivas.
+
 ## Actividades realizadas
 
 1. **Revisión del entorno:** confirmé que esta carpeta es independiente de SmartVial; Node.js `v24.21.0`, npm `11.19.0` y OpenCode `1.19.5` están instalados.
@@ -23,6 +25,6 @@
 
 ## Pendientes
 
-- Practicar preguntas de sustentación y registrar el tiempo efectivo total.
+- Practicar preguntas de sustentación; el tiempo informado es una estimación, no un registro cronometrado.
 - Esperar respuesta del equipo NetSat a las preguntas iniciales ya enviadas; ajustar solo si cambia algún supuesto.
 - Hacer la demostración manual de rechazo, filtro/paginación y persistencia al reiniciar.
