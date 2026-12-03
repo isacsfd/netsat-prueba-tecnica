@@ -3,7 +3,7 @@
 ## Herramientas y tareas
 
 - **OpenCode 1.19.5:** intenté consultar los modelos y encargarle la implementación. El proveedor no respondió durante más de un minuto y OpenCode no produjo archivos. No se atribuye código a esa herramienta.
-- **Codex:** lo usé para analizar la prueba, convertir sus requisitos en decisiones, implementar la API y su documentación, crear pruebas automatizadas y añadir Swagger UI local.
+- **Codex:** lo usé para analizar la prueba, convertir sus requisitos en decisiones, implementar la API y su documentación, crear pruebas automatizadas, añadir Swagger UI local y preparar material privado para practicar la sustentación. Ese material no se incluye en la entrega.
 
 ## Revisión del resultado
 

@@ -13,7 +13,7 @@
 4. **Pruebas automatizadas:** `npm test` pasó 13 casos, incluidos aislamiento, autorización, historial, rechazo inválido, persistencia tras reinicio, segunda y simultánea decisión, filtro/paginación con datos reales, credenciales demo exactas y rutas de documentación.
 5. **Documentación:** completé instrucciones de ejecución, ejemplos, límites, errores, riesgos, esquema OpenAPI y registro honesto del uso de IA; OpenAPI se pudo leer como YAML válido.
 6. **Arranque local:** inicié una instancia de comprobación con `.env.example`, confirmé que `GET /health` devuelve `{"status":"ok"}` y cerré el proceso. La instancia no requería modificar el `.env` local.
-7. **Sustentación:** preparé preguntas probables con respuestas basadas en el código y un flujo breve de demostración en `PREGUNTAS_SUSTENTACION.md`.
+7. **Sustentación:** preparé material privado de práctica con preguntas probables y respuestas; no forma parte de la entrega.
 8. **Documentación interactiva:** añadí Swagger UI en `/docs` con los tokens ficticios exactos del `.env.example`, autorización Bearer y OpenAPI servido desde el mismo servidor. La página no persiste autorización al recargar.
 9. **Prueba HTTP completa:** arranqué una instancia temporal en el puerto 3001; `/docs` y `/openapi.json` respondieron, creé una solicitud con el token de solicitante de Alba, la aprobé con su token de aprobador y confirmé que el detalle tenía dos eventos de historial. Retiré únicamente esa solicitud temporal.
 10. **Prueba manual de aislamiento:** la persona candidata confirmó que comprobó desde la interfaz que una identidad de una empresa no puede autorizar una solicitud de la otra.

@@ -4,3 +4,4 @@
 *.sqlite-wal
 node_modules/
 coverage/
+PREGUNTAS_SUSTENTACION.md
